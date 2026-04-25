@@ -1,0 +1,28 @@
+******************les commandes que j'ai utilisé après avoir crée les différents fichiers********************
+
+pour construire l'image (ne pas oublier le point . à la fin,il indique à Docker de chercher le Dockerfile dans le dossier dans lequel je suis)
+
+sudo docker build -t mon-nom-flask-app . 
+
+
+******************Pour publier sur Docker Hub (Push)**************************
+
+ 1- renommer l'image pour inclure mon identifiant Docker Hub:
+	sudo docker tag mon-nom-flask-app mon_pseudo_dockerhub/mon-nom-flask-app
+
+2- Si je ne suis pas encore connectée je fais un login:
+        docker login
+
+3- J'envoie l'image:
+	docker push
+	mon_pseudo_docker_hub/mon-nom-flask-app
+
+*****************Lancer le conteneur*********************************
+
+docker run -p 5000:5000 mon-nom-flask-app
+
+verification dans le navigateur http://localhost:5000
+
+
+
+
